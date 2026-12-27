@@ -75,4 +75,7 @@ inline void log(std::uint32_t const* frame,
     logCoreFault(frame, excReturn, decode(s, faultTable));
 }
 
+// The boot report's line for a recorded fault (Kvasir_SDK Runtime/CrashLog.hpp): the same decode, by name.
+inline void logRecorded(Snapshot const& s) { logRecordedFault(decode(s, faultTable)); }
+
 }   // namespace Kvasir::Fault::Core
